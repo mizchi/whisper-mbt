@@ -41,25 +41,21 @@ fn main {
       println("")
       println("Processing: " + wav_path)
       let segments = if n_parallel != "" {
-        let n : Int = try {
-          @strconv.from_str(n_parallel[:])
-        } catch {
-          _ => 2
-        }
+        let n : Int32 = @string.parse_int(n_parallel) catch { _ => 2 }
         println("Using parallel mode with " + n.to_string() + " processors")
         ctx.transcribe_parallel(
           wav_path,
           n_processors=n,
           language="auto",
           token_timestamps=true,
-          vad_model_path=vad_model_path,
+          vad_model_path~,
         )
       } else {
         ctx.transcribe(
           wav_path,
           language="auto",
           token_timestamps=true,
-          vad_model_path=vad_model_path,
+          vad_model_path~,
         )
       }
       println("")
@@ -130,9 +126,7 @@ fn main {
       let top = if probs.length() < 5 { probs.length() } else { 5 }
       for i = 0; i < top; i = i + 1 {
         let p = probs[i]
-        println(
-          "  " + p.lang + " (" + p.lang_full + "): " + p.prob.to_string(),
-        )
+        println("  " + p.lang + " (" + p.lang_full + "): " + p.prob.to_string())
       }
       println("")
       ctx.print_timings()

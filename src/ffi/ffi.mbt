@@ -1,12 +1,15 @@
 // whisper.cpp FFI declarations for MoonBit native backend
 
 ///|
+#external
 type WhisperCtx
 
 ///|
+#external
 type WhisperParams
 
 ///|
+#external
 type WavSamples
 
 // --- Context management ---
@@ -17,7 +20,7 @@ extern "C" fn whisper_ctx_init(model_path : Bytes) -> WhisperCtx = "whisper_ctx_
 
 ///|
 #borrow(ctx)
-extern "C" fn whisper_ctx_is_null(ctx : WhisperCtx) -> Int = "whisper_ctx_is_null"
+extern "C" fn whisper_ctx_is_null(ctx : WhisperCtx) -> Int32 = "whisper_ctx_is_null"
 
 ///|
 #borrow(ctx)
@@ -39,14 +42,14 @@ extern "C" fn whisper_params_set_language(
 #borrow(params)
 extern "C" fn whisper_params_set_translate(
   params : WhisperParams,
-  translate : Int,
+  translate : Int32,
 ) -> Unit = "whisper_params_set_translate"
 
 ///|
 #borrow(params)
 extern "C" fn whisper_params_set_n_threads(
   params : WhisperParams,
-  n_threads : Int,
+  n_threads : Int32,
 ) -> Unit = "whisper_params_set_n_threads"
 
 ///|
@@ -61,11 +64,11 @@ extern "C" fn whisper_load_wav(wav_path : Bytes) -> WavSamples = "whisper_load_w
 
 ///|
 #borrow(samples)
-extern "C" fn whisper_samples_count(samples : WavSamples) -> Int = "whisper_samples_count"
+extern "C" fn whisper_samples_count(samples : WavSamples) -> Int32 = "whisper_samples_count"
 
 ///|
 #borrow(samples)
-extern "C" fn whisper_samples_is_null(samples : WavSamples) -> Int = "whisper_samples_is_null"
+extern "C" fn whisper_samples_is_null(samples : WavSamples) -> Int32 = "whisper_samples_is_null"
 
 ///|
 #borrow(samples)
@@ -79,7 +82,7 @@ extern "C" fn whisper_run_full(
   ctx : WhisperCtx,
   params : WhisperParams,
   samples : WavSamples,
-) -> Int = "whisper_run_full"
+) -> Int32 = "whisper_run_full"
 
 ///|
 #borrow(ctx, params, samples)
@@ -87,24 +90,24 @@ extern "C" fn whisper_run_full_parallel(
   ctx : WhisperCtx,
   params : WhisperParams,
   samples : WavSamples,
-  n_processors : Int,
-) -> Int = "whisper_run_full_parallel"
+  n_processors : Int32,
+) -> Int32 = "whisper_run_full_parallel"
 
 ///|
 #borrow(ctx)
-extern "C" fn whisper_get_n_segments(ctx : WhisperCtx) -> Int = "whisper_get_n_segments"
+extern "C" fn whisper_get_n_segments(ctx : WhisperCtx) -> Int32 = "whisper_get_n_segments"
 
 ///|
 #borrow(ctx)
-extern "C" fn whisper_get_segment_text(ctx : WhisperCtx, i : Int) -> Bytes = "whisper_get_segment_text"
+extern "C" fn whisper_get_segment_text(ctx : WhisperCtx, i : Int32) -> Bytes = "whisper_get_segment_text"
 
 ///|
 #borrow(ctx)
-extern "C" fn whisper_get_segment_t0(ctx : WhisperCtx, i : Int) -> Int64 = "whisper_get_segment_t0"
+extern "C" fn whisper_get_segment_t0(ctx : WhisperCtx, i : Int32) -> Int64 = "whisper_get_segment_t0"
 
 ///|
 #borrow(ctx)
-extern "C" fn whisper_get_segment_t1(ctx : WhisperCtx, i : Int) -> Int64 = "whisper_get_segment_t1"
+extern "C" fn whisper_get_segment_t1(ctx : WhisperCtx, i : Int32) -> Int64 = "whisper_get_segment_t1"
 
 // --- Group 1: Params setters ---
 
@@ -112,56 +115,56 @@ extern "C" fn whisper_get_segment_t1(ctx : WhisperCtx, i : Int) -> Int64 = "whis
 #borrow(params)
 extern "C" fn whisper_params_set_offset_ms(
   params : WhisperParams,
-  val : Int,
+  val : Int32,
 ) -> Unit = "whisper_params_set_offset_ms"
 
 ///|
 #borrow(params)
 extern "C" fn whisper_params_set_duration_ms(
   params : WhisperParams,
-  val : Int,
+  val : Int32,
 ) -> Unit = "whisper_params_set_duration_ms"
 
 ///|
 #borrow(params)
 extern "C" fn whisper_params_set_no_timestamps(
   params : WhisperParams,
-  val : Int,
+  val : Int32,
 ) -> Unit = "whisper_params_set_no_timestamps"
 
 ///|
 #borrow(params)
 extern "C" fn whisper_params_set_single_segment(
   params : WhisperParams,
-  val : Int,
+  val : Int32,
 ) -> Unit = "whisper_params_set_single_segment"
 
 ///|
 #borrow(params)
 extern "C" fn whisper_params_set_token_timestamps(
   params : WhisperParams,
-  val : Int,
+  val : Int32,
 ) -> Unit = "whisper_params_set_token_timestamps"
 
 ///|
 #borrow(params)
 extern "C" fn whisper_params_set_max_len(
   params : WhisperParams,
-  val : Int,
+  val : Int32,
 ) -> Unit = "whisper_params_set_max_len"
 
 ///|
 #borrow(params)
 extern "C" fn whisper_params_set_max_tokens(
   params : WhisperParams,
-  val : Int,
+  val : Int32,
 ) -> Unit = "whisper_params_set_max_tokens"
 
 ///|
 #borrow(params)
 extern "C" fn whisper_params_set_audio_ctx(
   params : WhisperParams,
-  val : Int,
+  val : Int32,
 ) -> Unit = "whisper_params_set_audio_ctx"
 
 ///|
@@ -182,35 +185,35 @@ extern "C" fn whisper_params_set_temperature(
 #borrow(params)
 extern "C" fn whisper_params_set_print_progress(
   params : WhisperParams,
-  val : Int,
+  val : Int32,
 ) -> Unit = "whisper_params_set_print_progress"
 
 ///|
 #borrow(params)
 extern "C" fn whisper_params_set_strategy(
   params : WhisperParams,
-  val : Int,
+  val : Int32,
 ) -> Unit = "whisper_params_set_strategy"
 
 ///|
 #borrow(params)
 extern "C" fn whisper_params_set_beam_size(
   params : WhisperParams,
-  val : Int,
+  val : Int32,
 ) -> Unit = "whisper_params_set_beam_size"
 
 ///|
 #borrow(params)
 extern "C" fn whisper_params_set_no_context(
   params : WhisperParams,
-  val : Int,
+  val : Int32,
 ) -> Unit = "whisper_params_set_no_context"
 
 ///|
 #borrow(params)
 extern "C" fn whisper_params_set_vad(
   params : WhisperParams,
-  val : Int,
+  val : Int32,
 ) -> Unit = "whisper_params_set_vad"
 
 ///|
@@ -231,14 +234,14 @@ extern "C" fn whisper_params_set_vad_threshold(
 #borrow(params)
 extern "C" fn whisper_params_set_vad_min_speech_duration_ms(
   params : WhisperParams,
-  val : Int,
+  val : Int32,
 ) -> Unit = "whisper_params_set_vad_min_speech_duration_ms"
 
 ///|
 #borrow(params)
 extern "C" fn whisper_params_set_vad_min_silence_duration_ms(
   params : WhisperParams,
-  val : Int,
+  val : Int32,
 ) -> Unit = "whisper_params_set_vad_min_silence_duration_ms"
 
 ///|
@@ -252,40 +255,40 @@ extern "C" fn whisper_params_set_vad_max_speech_duration_s(
 #borrow(params)
 extern "C" fn whisper_params_set_vad_speech_pad_ms(
   params : WhisperParams,
-  val : Int,
+  val : Int32,
 ) -> Unit = "whisper_params_set_vad_speech_pad_ms"
 
 // --- Group 2: Model info / metadata ---
 
 ///|
 #borrow(ctx)
-extern "C" fn whisper_ctx_is_multilingual(ctx : WhisperCtx) -> Int = "whisper_ctx_is_multilingual"
+extern "C" fn whisper_ctx_is_multilingual(ctx : WhisperCtx) -> Int32 = "whisper_ctx_is_multilingual"
 
 ///|
 #borrow(ctx)
-extern "C" fn whisper_ctx_n_vocab(ctx : WhisperCtx) -> Int = "whisper_ctx_n_vocab"
+extern "C" fn whisper_ctx_n_vocab(ctx : WhisperCtx) -> Int32 = "whisper_ctx_n_vocab"
 
 ///|
 #borrow(ctx)
-extern "C" fn whisper_ctx_n_text_ctx(ctx : WhisperCtx) -> Int = "whisper_ctx_n_text_ctx"
+extern "C" fn whisper_ctx_n_text_ctx(ctx : WhisperCtx) -> Int32 = "whisper_ctx_n_text_ctx"
 
 ///|
 #borrow(ctx)
-extern "C" fn whisper_ctx_n_audio_ctx(ctx : WhisperCtx) -> Int = "whisper_ctx_n_audio_ctx"
+extern "C" fn whisper_ctx_n_audio_ctx(ctx : WhisperCtx) -> Int32 = "whisper_ctx_n_audio_ctx"
 
 ///|
 #borrow(ctx)
 extern "C" fn whisper_ctx_model_type(ctx : WhisperCtx) -> Bytes = "whisper_ctx_model_type"
 
 ///|
-extern "C" fn whisper_ctx_lang_max_id() -> Int = "whisper_ctx_lang_max_id"
+extern "C" fn whisper_ctx_lang_max_id() -> Int32 = "whisper_ctx_lang_max_id"
 
 ///|
 #borrow(lang)
-extern "C" fn whisper_ctx_lang_id(lang : Bytes) -> Int = "whisper_ctx_lang_id"
+extern "C" fn whisper_ctx_lang_id(lang : Bytes) -> Int32 = "whisper_ctx_lang_id"
 
 ///|
-extern "C" fn whisper_ctx_lang_str(id : Int) -> Bytes = "whisper_ctx_lang_str"
+extern "C" fn whisper_ctx_lang_str(id : Int32) -> Bytes = "whisper_ctx_lang_str"
 
 // --- Group 3: Segment details / token info ---
 
@@ -293,65 +296,65 @@ extern "C" fn whisper_ctx_lang_str(id : Int) -> Bytes = "whisper_ctx_lang_str"
 #borrow(ctx)
 extern "C" fn whisper_get_segment_no_speech_prob(
   ctx : WhisperCtx,
-  i : Int,
+  i : Int32,
 ) -> Double = "whisper_get_segment_no_speech_prob"
 
 ///|
 #borrow(ctx)
 extern "C" fn whisper_get_segment_speaker_turn(
   ctx : WhisperCtx,
-  i : Int,
-) -> Int = "whisper_get_segment_speaker_turn"
+  i : Int32,
+) -> Int32 = "whisper_get_segment_speaker_turn"
 
 ///|
 #borrow(ctx)
-extern "C" fn whisper_get_full_lang_id(ctx : WhisperCtx) -> Int = "whisper_get_full_lang_id"
+extern "C" fn whisper_get_full_lang_id(ctx : WhisperCtx) -> Int32 = "whisper_get_full_lang_id"
 
 ///|
 #borrow(ctx)
 extern "C" fn whisper_get_n_tokens(
   ctx : WhisperCtx,
-  i_segment : Int,
-) -> Int = "whisper_get_n_tokens"
+  i_segment : Int32,
+) -> Int32 = "whisper_get_n_tokens"
 
 ///|
 #borrow(ctx)
 extern "C" fn whisper_get_token_text(
   ctx : WhisperCtx,
-  i_segment : Int,
-  i_token : Int,
+  i_segment : Int32,
+  i_token : Int32,
 ) -> Bytes = "whisper_get_token_text"
 
 ///|
 #borrow(ctx)
 extern "C" fn whisper_get_token_id(
   ctx : WhisperCtx,
-  i_segment : Int,
-  i_token : Int,
-) -> Int = "whisper_get_token_id"
+  i_segment : Int32,
+  i_token : Int32,
+) -> Int32 = "whisper_get_token_id"
 
 ///|
 #borrow(ctx)
 extern "C" fn whisper_get_token_prob(
   ctx : WhisperCtx,
-  i_segment : Int,
-  i_token : Int,
+  i_segment : Int32,
+  i_token : Int32,
 ) -> Double = "whisper_get_token_prob"
 
 ///|
 #borrow(ctx)
 extern "C" fn whisper_get_token_data_t0(
   ctx : WhisperCtx,
-  i_segment : Int,
-  i_token : Int,
+  i_segment : Int32,
+  i_token : Int32,
 ) -> Int64 = "whisper_get_token_data_t0"
 
 ///|
 #borrow(ctx)
 extern "C" fn whisper_get_token_data_t1(
   ctx : WhisperCtx,
-  i_segment : Int,
-  i_token : Int,
+  i_segment : Int32,
+  i_token : Int32,
 ) -> Int64 = "whisper_get_token_data_t1"
 
 // --- Group 4: Performance / utility ---
@@ -391,39 +394,39 @@ extern "C" fn whisper_get_system_info() -> Bytes = "whisper_get_system_info"
 
 ///|
 #borrow(ctx, text)
-extern "C" fn whisper_ctx_token_count(ctx : WhisperCtx, text : Bytes) -> Int = "whisper_ctx_token_count"
+extern "C" fn whisper_ctx_token_count(ctx : WhisperCtx, text : Bytes) -> Int32 = "whisper_ctx_token_count"
 
 ///|
 #borrow(ctx, text)
 extern "C" fn whisper_ctx_tokenize(
   ctx : WhisperCtx,
   text : Bytes,
-  max_tokens : Int,
-) -> FixedArray[Int] = "whisper_ctx_tokenize"
+  max_tokens : Int32,
+) -> FixedArray[Int32] = "whisper_ctx_tokenize"
 
 // --- Language detection ---
 
 ///|
-extern "C" fn whisper_ctx_lang_str_full(id : Int) -> Bytes = "whisper_ctx_lang_str_full"
+extern "C" fn whisper_ctx_lang_str_full(id : Int32) -> Bytes = "whisper_ctx_lang_str_full"
 
 ///|
 #borrow(ctx, samples)
 extern "C" fn whisper_ctx_lang_auto_detect(
   ctx : WhisperCtx,
   samples : WavSamples,
-  offset_ms : Int,
-  n_threads : Int,
-) -> Int = "whisper_ctx_lang_auto_detect"
+  offset_ms : Int32,
+  n_threads : Int32,
+) -> Int32 = "whisper_ctx_lang_auto_detect"
 
 ///|
 #borrow(ctx, samples, probs_out)
 extern "C" fn whisper_ctx_lang_auto_detect_with_probs(
   ctx : WhisperCtx,
   samples : WavSamples,
-  offset_ms : Int,
-  n_threads : Int,
+  offset_ms : Int32,
+  n_threads : Int32,
   probs_out : FixedArray[Double],
-) -> Int = "whisper_ctx_lang_auto_detect_with_probs"
+) -> Int32 = "whisper_ctx_lang_auto_detect_with_probs"
 
 // --- Environment ---
 
@@ -435,14 +438,12 @@ extern "C" fn whisper_getenv(name : Bytes) -> Bytes = "whisper_getenv"
 
 ///|
 pub fn cstring(s : String) -> Bytes {
-  @encoding.encode(UTF8, s)
+  @utf8.encode(s)
 }
 
 ///|
 pub fn bytes_to_string(b : Bytes) -> String {
-  let decoder = @encoding.decoder(UTF8)
-  let view : BytesView = b[:]
-  decoder.decode_lossy(view)
+  @utf8.decode_lossy(b[:])
 }
 
 ///|
@@ -481,7 +482,7 @@ pub fn set_translate(params : WhisperParams, translate : Bool) -> Unit {
 }
 
 ///|
-pub fn set_n_threads(params : WhisperParams, n : Int) -> Unit {
+pub fn set_n_threads(params : WhisperParams, n : Int32) -> Unit {
   whisper_params_set_n_threads(params, n)
 }
 
@@ -501,7 +502,7 @@ pub fn load_wav(wav_path : String) -> WavSamples? {
 }
 
 ///|
-pub fn samples_count(samples : WavSamples) -> Int {
+pub fn samples_count(samples : WavSamples) -> Int32 {
   whisper_samples_count(samples)
 }
 
@@ -515,39 +516,39 @@ pub fn run_full(
   ctx : WhisperCtx,
   params : WhisperParams,
   samples : WavSamples,
-) -> Int {
+) -> Int32 {
   whisper_run_full(ctx, params, samples)
 }
 
 ///|
-pub fn get_n_segments(ctx : WhisperCtx) -> Int {
+pub fn get_n_segments(ctx : WhisperCtx) -> Int32 {
   whisper_get_n_segments(ctx)
 }
 
 ///|
-pub fn get_segment_text(ctx : WhisperCtx, i : Int) -> String {
+pub fn get_segment_text(ctx : WhisperCtx, i : Int32) -> String {
   bytes_to_string(whisper_get_segment_text(ctx, i))
 }
 
 ///|
-pub fn get_segment_t0(ctx : WhisperCtx, i : Int) -> Int64 {
+pub fn get_segment_t0(ctx : WhisperCtx, i : Int32) -> Int64 {
   whisper_get_segment_t0(ctx, i)
 }
 
 ///|
-pub fn get_segment_t1(ctx : WhisperCtx, i : Int) -> Int64 {
+pub fn get_segment_t1(ctx : WhisperCtx, i : Int32) -> Int64 {
   whisper_get_segment_t1(ctx, i)
 }
 
 // --- Group 1: Params setters (pub) ---
 
 ///|
-pub fn set_offset_ms(params : WhisperParams, val : Int) -> Unit {
+pub fn set_offset_ms(params : WhisperParams, val : Int32) -> Unit {
   whisper_params_set_offset_ms(params, val)
 }
 
 ///|
-pub fn set_duration_ms(params : WhisperParams, val : Int) -> Unit {
+pub fn set_duration_ms(params : WhisperParams, val : Int32) -> Unit {
   whisper_params_set_duration_ms(params, val)
 }
 
@@ -567,17 +568,17 @@ pub fn set_token_timestamps(params : WhisperParams, val : Bool) -> Unit {
 }
 
 ///|
-pub fn set_max_len(params : WhisperParams, val : Int) -> Unit {
+pub fn set_max_len(params : WhisperParams, val : Int32) -> Unit {
   whisper_params_set_max_len(params, val)
 }
 
 ///|
-pub fn set_max_tokens(params : WhisperParams, val : Int) -> Unit {
+pub fn set_max_tokens(params : WhisperParams, val : Int32) -> Unit {
   whisper_params_set_max_tokens(params, val)
 }
 
 ///|
-pub fn set_audio_ctx(params : WhisperParams, val : Int) -> Unit {
+pub fn set_audio_ctx(params : WhisperParams, val : Int32) -> Unit {
   whisper_params_set_audio_ctx(params, val)
 }
 
@@ -597,12 +598,12 @@ pub fn set_print_progress(params : WhisperParams, val : Bool) -> Unit {
 }
 
 ///|
-pub fn set_strategy(params : WhisperParams, val : Int) -> Unit {
+pub fn set_strategy(params : WhisperParams, val : Int32) -> Unit {
   whisper_params_set_strategy(params, val)
 }
 
 ///|
-pub fn set_beam_size(params : WhisperParams, val : Int) -> Unit {
+pub fn set_beam_size(params : WhisperParams, val : Int32) -> Unit {
   whisper_params_set_beam_size(params, val)
 }
 
@@ -627,22 +628,31 @@ pub fn set_vad_threshold(params : WhisperParams, val : Double) -> Unit {
 }
 
 ///|
-pub fn set_vad_min_speech_duration_ms(params : WhisperParams, val : Int) -> Unit {
+pub fn set_vad_min_speech_duration_ms(
+  params : WhisperParams,
+  val : Int32,
+) -> Unit {
   whisper_params_set_vad_min_speech_duration_ms(params, val)
 }
 
 ///|
-pub fn set_vad_min_silence_duration_ms(params : WhisperParams, val : Int) -> Unit {
+pub fn set_vad_min_silence_duration_ms(
+  params : WhisperParams,
+  val : Int32,
+) -> Unit {
   whisper_params_set_vad_min_silence_duration_ms(params, val)
 }
 
 ///|
-pub fn set_vad_max_speech_duration_s(params : WhisperParams, val : Double) -> Unit {
+pub fn set_vad_max_speech_duration_s(
+  params : WhisperParams,
+  val : Double,
+) -> Unit {
   whisper_params_set_vad_max_speech_duration_s(params, val)
 }
 
 ///|
-pub fn set_vad_speech_pad_ms(params : WhisperParams, val : Int) -> Unit {
+pub fn set_vad_speech_pad_ms(params : WhisperParams, val : Int32) -> Unit {
   whisper_params_set_vad_speech_pad_ms(params, val)
 }
 
@@ -651,8 +661,8 @@ pub fn run_full_parallel(
   ctx : WhisperCtx,
   params : WhisperParams,
   samples : WavSamples,
-  n_processors : Int,
-) -> Int {
+  n_processors : Int32,
+) -> Int32 {
   whisper_run_full_parallel(ctx, params, samples, n_processors)
 }
 
@@ -664,17 +674,17 @@ pub fn is_multilingual(ctx : WhisperCtx) -> Bool {
 }
 
 ///|
-pub fn n_vocab(ctx : WhisperCtx) -> Int {
+pub fn n_vocab(ctx : WhisperCtx) -> Int32 {
   whisper_ctx_n_vocab(ctx)
 }
 
 ///|
-pub fn n_text_ctx(ctx : WhisperCtx) -> Int {
+pub fn n_text_ctx(ctx : WhisperCtx) -> Int32 {
   whisper_ctx_n_text_ctx(ctx)
 }
 
 ///|
-pub fn n_audio_ctx(ctx : WhisperCtx) -> Int {
+pub fn n_audio_ctx(ctx : WhisperCtx) -> Int32 {
   whisper_ctx_n_audio_ctx(ctx)
 }
 
@@ -684,64 +694,84 @@ pub fn model_type(ctx : WhisperCtx) -> String {
 }
 
 ///|
-pub fn lang_max_id() -> Int {
+pub fn lang_max_id() -> Int32 {
   whisper_ctx_lang_max_id()
 }
 
 ///|
-pub fn lang_id(lang : String) -> Int {
+pub fn lang_id(lang : String) -> Int32 {
   whisper_ctx_lang_id(cstring(lang))
 }
 
 ///|
-pub fn lang_str(id : Int) -> String {
+pub fn lang_str(id : Int32) -> String {
   bytes_to_string(whisper_ctx_lang_str(id))
 }
 
 // --- Group 3: Segment details / token info (pub) ---
 
 ///|
-pub fn get_segment_no_speech_prob(ctx : WhisperCtx, i : Int) -> Double {
+pub fn get_segment_no_speech_prob(ctx : WhisperCtx, i : Int32) -> Double {
   whisper_get_segment_no_speech_prob(ctx, i)
 }
 
 ///|
-pub fn get_segment_speaker_turn_next(ctx : WhisperCtx, i : Int) -> Bool {
+pub fn get_segment_speaker_turn_next(ctx : WhisperCtx, i : Int32) -> Bool {
   whisper_get_segment_speaker_turn(ctx, i) != 0
 }
 
 ///|
-pub fn get_full_lang_id(ctx : WhisperCtx) -> Int {
+pub fn get_full_lang_id(ctx : WhisperCtx) -> Int32 {
   whisper_get_full_lang_id(ctx)
 }
 
 ///|
-pub fn get_n_tokens(ctx : WhisperCtx, i_segment : Int) -> Int {
+pub fn get_n_tokens(ctx : WhisperCtx, i_segment : Int32) -> Int32 {
   whisper_get_n_tokens(ctx, i_segment)
 }
 
 ///|
-pub fn get_token_text(ctx : WhisperCtx, i_segment : Int, i_token : Int) -> String {
+pub fn get_token_text(
+  ctx : WhisperCtx,
+  i_segment : Int32,
+  i_token : Int32,
+) -> String {
   bytes_to_string(whisper_get_token_text(ctx, i_segment, i_token))
 }
 
 ///|
-pub fn get_token_id(ctx : WhisperCtx, i_segment : Int, i_token : Int) -> Int {
+pub fn get_token_id(
+  ctx : WhisperCtx,
+  i_segment : Int32,
+  i_token : Int32,
+) -> Int32 {
   whisper_get_token_id(ctx, i_segment, i_token)
 }
 
 ///|
-pub fn get_token_prob(ctx : WhisperCtx, i_segment : Int, i_token : Int) -> Double {
+pub fn get_token_prob(
+  ctx : WhisperCtx,
+  i_segment : Int32,
+  i_token : Int32,
+) -> Double {
   whisper_get_token_prob(ctx, i_segment, i_token)
 }
 
 ///|
-pub fn get_token_data_t0(ctx : WhisperCtx, i_segment : Int, i_token : Int) -> Int64 {
+pub fn get_token_data_t0(
+  ctx : WhisperCtx,
+  i_segment : Int32,
+  i_token : Int32,
+) -> Int64 {
   whisper_get_token_data_t0(ctx, i_segment, i_token)
 }
 
 ///|
-pub fn get_token_data_t1(ctx : WhisperCtx, i_segment : Int, i_token : Int) -> Int64 {
+pub fn get_token_data_t1(
+  ctx : WhisperCtx,
+  i_segment : Int32,
+  i_token : Int32,
+) -> Int64 {
   whisper_get_token_data_t1(ctx, i_segment, i_token)
 }
 
@@ -790,19 +820,23 @@ pub fn system_info() -> String {
 // --- Tokenization (pub) ---
 
 ///|
-pub fn token_count(ctx : WhisperCtx, text : String) -> Int {
+pub fn token_count(ctx : WhisperCtx, text : String) -> Int32 {
   whisper_ctx_token_count(ctx, cstring(text))
 }
 
 ///|
-pub fn tokenize(ctx : WhisperCtx, text : String, max_tokens : Int) -> FixedArray[Int] {
+pub fn tokenize(
+  ctx : WhisperCtx,
+  text : String,
+  max_tokens : Int32,
+) -> FixedArray[Int32] {
   whisper_ctx_tokenize(ctx, cstring(text), max_tokens)
 }
 
 // --- Language detection (pub) ---
 
 ///|
-pub fn lang_str_full(id : Int) -> String {
+pub fn lang_str_full(id : Int32) -> String {
   bytes_to_string(whisper_ctx_lang_str_full(id))
 }
 
@@ -810,9 +844,9 @@ pub fn lang_str_full(id : Int) -> String {
 pub fn lang_auto_detect(
   ctx : WhisperCtx,
   samples : WavSamples,
-  offset_ms : Int,
-  n_threads : Int,
-) -> Int {
+  offset_ms : Int32,
+  n_threads : Int32,
+) -> Int32 {
   whisper_ctx_lang_auto_detect(ctx, samples, offset_ms, n_threads)
 }
 
@@ -820,9 +854,11 @@ pub fn lang_auto_detect(
 pub fn lang_auto_detect_with_probs(
   ctx : WhisperCtx,
   samples : WavSamples,
-  offset_ms : Int,
-  n_threads : Int,
+  offset_ms : Int32,
+  n_threads : Int32,
   probs_out : FixedArray[Double],
-) -> Int {
-  whisper_ctx_lang_auto_detect_with_probs(ctx, samples, offset_ms, n_threads, probs_out)
+) -> Int32 {
+  whisper_ctx_lang_auto_detect_with_probs(
+    ctx, samples, offset_ms, n_threads, probs_out,
+  )
 }

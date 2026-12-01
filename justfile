@@ -58,7 +58,7 @@ build-whisper:
 build-whisper-linux:
     cmake -S vendor/whisper.cpp -B vendor/whisper.cpp/build \
         -DCMAKE_BUILD_TYPE=Release \
-        -DBUILD_SHARED_LIBS=OFF \
+        -DBUILD_SHARED_LIBS=OFF -DGGML_OPENMP=OFF \
         -DWHISPER_BUILD_EXAMPLES=OFF \
         -DWHISPER_BUILD_TESTS=OFF \
         -DWHISPER_BUILD_SERVER=OFF

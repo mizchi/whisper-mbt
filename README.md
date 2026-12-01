@@ -14,8 +14,11 @@ MoonBit native bindings for [whisper.cpp](https://github.com/ggml-org/whisper.cp
 git clone --recursive https://github.com/mizchi/whisper-mbt.git
 cd whisper-mbt
 
-# Build whisper.cpp and download model
+# macOS
 just setup
+
+# Linux
+just build-whisper-linux download-model
 
 # Run
 WHISPER_MODEL=models/ggml-base.bin \
@@ -64,7 +67,7 @@ cmake --build build --config Release -j$(sysctl -n hw.logicalcpu)
 
 # Linux (CPU only)
 cmake -B build -DCMAKE_BUILD_TYPE=Release \
-  -DBUILD_SHARED_LIBS=OFF \
+  -DBUILD_SHARED_LIBS=OFF -DGGML_OPENMP=OFF \
   -DWHISPER_BUILD_EXAMPLES=OFF -DWHISPER_BUILD_TESTS=OFF -DWHISPER_BUILD_SERVER=OFF
 cmake --build build --config Release -j$(nproc)
 ```

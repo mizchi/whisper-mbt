@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  transcribe:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Install MoonBit
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - name: Build the pinned whisper.cpp submodule
+        shell: bash
+        run: |
+          flags=(-DGGML_OPENMP=OFF)
+          if [[ "$RUNNER_OS" == macOS ]]; then
+            flags+=(-DGGML_METAL=ON -DGGML_METAL_EMBED_LIBRARY=ON -DGGML_BLAS=ON)
+          fi
+          cmake -S vendor/whisper.cpp -B vendor/whisper.cpp/build \
+            -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF \
+            -DWHISPER_BUILD_EXAMPLES=OFF -DWHISPER_BUILD_TESTS=OFF \
+            -DWHISPER_BUILD_SERVER=OFF "${flags[@]}"
+          cmake --build vendor/whisper.cpp/build --config Release --parallel 4
+      - run: moon check --target native --deny-warn
+      - run: moon build --target native --release
+      - name: Transcribe the sample WAV
+        shell: bash
+        run: |
+          model="$RUNNER_TEMP/ggml-tiny.bin"
+          curl -fsSL --retry 3 -o "$model" https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-tiny.bin
+          printf '%s  %s\n' be07e048e1e599ad46341c8d2a135645097a538221678b7acdd1b1919c6e1b21 "$model" | shasum -a 256 -c
+          WHISPER_MODEL="$model" WHISPER_WAV=vendor/whisper.cpp/samples/jfk.wav \
+            moon run --target native --release src/main | tee "$RUNNER_TEMP/transcript.log"
+          grep -qi 'ask not what your country can do for you' "$RUNNER_TEMP/transcript.log"
