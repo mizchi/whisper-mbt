@@ -1,7 +1,6 @@
 import {
+  "moonbitlang/core/debug",
   "mizchi/whisper/ffi",
 }
 
-options(
-  "supported-targets": [ "native" ],
-)
+supported_targets = "native"

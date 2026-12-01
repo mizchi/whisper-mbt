@@ -1,54 +1,61 @@
 ///|
+#derive(Debug)
 pub struct Segment {
   text : String
   t0 : Int64
   t1 : Int64
   no_speech_prob : Double
   speaker_turn_next : Bool
-} derive(Show)
+}
 
 ///|
+#derive(Debug)
 pub struct TokenData {
   text : String
-  id : Int
+  id : Int32
   prob : Double
   t0 : Int64
   t1 : Int64
-} derive(Show)
+}
 
 ///|
+#derive(Debug)
 pub struct ModelInfo {
   model_type : String
   is_multilingual : Bool
-  n_vocab : Int
-  n_text_ctx : Int
-  n_audio_ctx : Int
-} derive(Show)
+  n_vocab : Int32
+  n_text_ctx : Int32
+  n_audio_ctx : Int32
+}
 
 ///|
+#derive(Debug)
 pub struct Timings {
   sample_ms : Double
   encode_ms : Double
   decode_ms : Double
   batchd_ms : Double
   prompt_ms : Double
-} derive(Show)
+}
 
-///| Sampling strategy for whisper decoding.
+///|
+/// Sampling strategy for whisper decoding.
 /// `Greedy` (default) or `BeamSearch` with configurable beam size.
+#derive(Debug)
 pub(all) enum Strategy {
   Greedy
   BeamSearch
-} derive(Show)
+}
 
 ///|
+#derive(Debug)
 pub struct VadParams {
   threshold : Double
-  min_speech_duration_ms : Int
-  min_silence_duration_ms : Int
+  min_speech_duration_ms : Int32
+  min_silence_duration_ms : Int32
   max_speech_duration_s : Double
-  speech_pad_ms : Int
-} derive(Show)
+  speech_pad_ms : Int32
+}
 
 ///|
 pub fn VadParams::default() -> VadParams {
@@ -69,7 +76,7 @@ pub struct WhisperContext {
 ///|
 pub fn WhisperContext::init(model_path : String) -> WhisperContext? {
   match @ffi.init_context(model_path) {
-    Some(ctx) => Some({ handle: ctx })
+    Some(ctx) => Some({ handle: ctx, })
     None => None
   }
 }
@@ -79,20 +86,20 @@ fn apply_params(
   params : @ffi.WhisperParams,
   language : String,
   translate : Bool,
-  n_threads : Int,
-  offset_ms : Int,
-  duration_ms : Int,
+  n_threads : Int32,
+  offset_ms : Int32,
+  duration_ms : Int32,
   no_timestamps : Bool,
   single_segment : Bool,
   token_timestamps : Bool,
-  max_len : Int,
-  max_tokens : Int,
-  audio_ctx : Int,
+  max_len : Int32,
+  max_tokens : Int32,
+  audio_ctx : Int32,
   initial_prompt : String,
   temperature : Double,
   print_progress : Bool,
   strategy : Strategy,
-  beam_size : Int,
+  beam_size : Int32,
   no_context : Bool,
   vad_model_path : String,
   vad_params : VadParams?,
@@ -150,9 +157,7 @@ fn apply_params(
       Some(vp) => {
         @ffi.set_vad_threshold(params, vp.threshold)
         @ffi.set_vad_min_speech_duration_ms(params, vp.min_speech_duration_ms)
-        @ffi.set_vad_min_silence_duration_ms(
-          params, vp.min_silence_duration_ms,
-        )
+        @ffi.set_vad_min_silence_duration_ms(params, vp.min_silence_duration_ms)
         @ffi.set_vad_max_speech_duration_s(params, vp.max_speech_duration_s)
         @ffi.set_vad_speech_pad_ms(params, vp.speech_pad_ms)
       }
@@ -181,47 +186,31 @@ fn WhisperContext::collect_segments(self : WhisperContext) -> Array[Segment] {
 pub fn WhisperContext::transcribe(
   self : WhisperContext,
   wav_path : String,
-  language? : String = "en",
-  translate? : Bool = false,
-  n_threads? : Int = 4,
-  offset_ms? : Int = 0,
-  duration_ms? : Int = 0,
-  no_timestamps? : Bool = false,
-  single_segment? : Bool = false,
-  token_timestamps? : Bool = false,
-  max_len? : Int = 0,
-  max_tokens? : Int = 0,
-  audio_ctx? : Int = 0,
-  initial_prompt? : String = "",
-  temperature? : Double = 0.0,
-  print_progress? : Bool = false,
-  strategy? : Strategy = Greedy,
-  beam_size? : Int = 5,
-  no_context? : Bool = false,
-  vad_model_path? : String = "",
-  vad_params? : VadParams? = None,
+  language~ : String = "en",
+  translate~ : Bool = false,
+  n_threads~ : Int32 = 4,
+  offset_ms~ : Int32 = 0,
+  duration_ms~ : Int32 = 0,
+  no_timestamps~ : Bool = false,
+  single_segment~ : Bool = false,
+  token_timestamps~ : Bool = false,
+  max_len~ : Int32 = 0,
+  max_tokens~ : Int32 = 0,
+  audio_ctx~ : Int32 = 0,
+  initial_prompt~ : String = "",
+  temperature~ : Double = 0.0,
+  print_progress~ : Bool = false,
+  strategy~ : Strategy = Greedy,
+  beam_size~ : Int32 = 5,
+  no_context~ : Bool = false,
+  vad_model_path~ : String = "",
+  vad_params~ : VadParams? = None,
 ) -> Array[Segment] {
   let params = @ffi.create_params()
   apply_params(
-    params,
-    language,
-    translate,
-    n_threads,
-    offset_ms,
-    duration_ms,
-    no_timestamps,
-    single_segment,
-    token_timestamps,
-    max_len,
-    max_tokens,
-    audio_ctx,
-    initial_prompt,
-    temperature,
-    print_progress,
-    strategy,
-    beam_size,
-    no_context,
-    vad_model_path,
+    params, language, translate, n_threads, offset_ms, duration_ms, no_timestamps,
+    single_segment, token_timestamps, max_len, max_tokens, audio_ctx, initial_prompt,
+    temperature, print_progress, strategy, beam_size, no_context, vad_model_path,
     vad_params,
   )
   let samples = @ffi.load_wav(wav_path)
@@ -256,48 +245,32 @@ pub fn WhisperContext::transcribe(
 pub fn WhisperContext::transcribe_parallel(
   self : WhisperContext,
   wav_path : String,
-  n_processors? : Int = 4,
-  language? : String = "en",
-  translate? : Bool = false,
-  n_threads? : Int = 4,
-  offset_ms? : Int = 0,
-  duration_ms? : Int = 0,
-  no_timestamps? : Bool = false,
-  single_segment? : Bool = false,
-  token_timestamps? : Bool = false,
-  max_len? : Int = 0,
-  max_tokens? : Int = 0,
-  audio_ctx? : Int = 0,
-  initial_prompt? : String = "",
-  temperature? : Double = 0.0,
-  print_progress? : Bool = false,
-  strategy? : Strategy = Greedy,
-  beam_size? : Int = 5,
-  no_context? : Bool = false,
-  vad_model_path? : String = "",
-  vad_params? : VadParams? = None,
+  n_processors~ : Int32 = 4,
+  language~ : String = "en",
+  translate~ : Bool = false,
+  n_threads~ : Int32 = 4,
+  offset_ms~ : Int32 = 0,
+  duration_ms~ : Int32 = 0,
+  no_timestamps~ : Bool = false,
+  single_segment~ : Bool = false,
+  token_timestamps~ : Bool = false,
+  max_len~ : Int32 = 0,
+  max_tokens~ : Int32 = 0,
+  audio_ctx~ : Int32 = 0,
+  initial_prompt~ : String = "",
+  temperature~ : Double = 0.0,
+  print_progress~ : Bool = false,
+  strategy~ : Strategy = Greedy,
+  beam_size~ : Int32 = 5,
+  no_context~ : Bool = false,
+  vad_model_path~ : String = "",
+  vad_params~ : VadParams? = None,
 ) -> Array[Segment] {
   let params = @ffi.create_params()
   apply_params(
-    params,
-    language,
-    translate,
-    n_threads,
-    offset_ms,
-    duration_ms,
-    no_timestamps,
-    single_segment,
-    token_timestamps,
-    max_len,
-    max_tokens,
-    audio_ctx,
-    initial_prompt,
-    temperature,
-    print_progress,
-    strategy,
-    beam_size,
-    no_context,
-    vad_model_path,
+    params, language, translate, n_threads, offset_ms, duration_ms, no_timestamps,
+    single_segment, token_timestamps, max_len, max_tokens, audio_ctx, initial_prompt,
+    temperature, print_progress, strategy, beam_size, no_context, vad_model_path,
     vad_params,
   )
   let samples = @ffi.load_wav(wav_path)
@@ -331,7 +304,7 @@ pub fn WhisperContext::transcribe_parallel(
 ///|
 pub fn WhisperContext::get_tokens(
   self : WhisperContext,
-  segment_index : Int,
+  segment_index : Int32,
 ) -> Array[TokenData] {
   let n = @ffi.get_n_tokens(self.handle, segment_index)
   let tokens : Array[TokenData] = []
@@ -391,14 +364,18 @@ pub fn WhisperContext::free(self : WhisperContext) -> Unit {
 }
 
 ///|
+#derive(Debug)
 pub struct LangProb {
   lang : String
   lang_full : String
   prob : Double
-} derive(Show)
+}
 
 ///|
-pub fn WhisperContext::token_count(self : WhisperContext, text : String) -> Int {
+pub fn WhisperContext::token_count(
+  self : WhisperContext,
+  text : String,
+) -> Int32 {
   @ffi.token_count(self.handle, text)
 }
 
@@ -406,10 +383,10 @@ pub fn WhisperContext::token_count(self : WhisperContext, text : String) -> Int 
 pub fn WhisperContext::tokenize(
   self : WhisperContext,
   text : String,
-  max_tokens? : Int = 512,
-) -> Array[Int] {
+  max_tokens~ : Int32 = 512,
+) -> Array[Int32] {
   let fixed = @ffi.tokenize(self.handle, text, max_tokens)
-  let result : Array[Int] = []
+  let result : Array[Int32] = []
   for i = 0; i < fixed.length(); i = i + 1 {
     result.push(fixed[i])
   }
@@ -420,7 +397,7 @@ pub fn WhisperContext::tokenize(
 pub fn WhisperContext::detect_language(
   self : WhisperContext,
   wav_path : String,
-  n_threads? : Int = 4,
+  n_threads~ : Int32 = 4,
 ) -> String {
   let samples = @ffi.load_wav(wav_path)
   match samples {
@@ -444,7 +421,7 @@ pub fn WhisperContext::detect_language(
 pub fn WhisperContext::detect_language_with_probs(
   self : WhisperContext,
   wav_path : String,
-  n_threads? : Int = 4,
+  n_threads~ : Int32 = 4,
 ) -> Array[LangProb] {
   let samples = @ffi.load_wav(wav_path)
   match samples {
@@ -456,7 +433,11 @@ pub fn WhisperContext::detect_language_with_probs(
       let n_langs = @ffi.lang_max_id() + 1
       let probs = FixedArray::make(n_langs, 0.0)
       let lang_id = @ffi.lang_auto_detect_with_probs(
-        self.handle, s, 0, n_threads, probs,
+        self.handle,
+        s,
+        0,
+        n_threads,
+        probs,
       )
       @ffi.free_samples(s)
       ignore(lang_id)
@@ -477,26 +458,61 @@ pub fn WhisperContext::detect_language_with_probs(
 }
 
 ///|
-pub fn lang_str_full(id : Int) -> String {
+pub fn lang_str_full(id : Int32) -> String {
   @ffi.lang_str_full(id)
 }
 
 ///|
-pub fn lang_max_id() -> Int {
+pub fn lang_max_id() -> Int32 {
   @ffi.lang_max_id()
 }
 
 ///|
-pub fn lang_id(lang : String) -> Int {
+pub fn lang_id(lang : String) -> Int32 {
   @ffi.lang_id(lang)
 }
 
 ///|
-pub fn lang_str(id : Int) -> String {
+pub fn lang_str(id : Int32) -> String {
   @ffi.lang_str(id)
 }
 
 ///|
 pub fn system_info() -> String {
   @ffi.system_info()
+}
+
+///|
+pub impl Show for Segment with fn output(self, logger) {
+  logger.write_string(@debug.to_string(self))
+}
+
+///|
+pub impl Show for TokenData with fn output(self, logger) {
+  logger.write_string(@debug.to_string(self))
+}
+
+///|
+pub impl Show for ModelInfo with fn output(self, logger) {
+  logger.write_string(@debug.to_string(self))
+}
+
+///|
+pub impl Show for Timings with fn output(self, logger) {
+  logger.write_string(@debug.to_string(self))
+}
+
+///|
+pub impl Show for Strategy with fn output(self, logger) {
+  logger.write_string(@debug.to_string(self))
+}
+
+///|
+pub impl Show for VadParams with fn output(self, logger) {
+  logger.write_string(@debug.to_string(self))
+}
+
+///|
+pub impl Show for LangProb with fn output(self, logger) {
+  logger.write_string(@debug.to_string(self))
 }

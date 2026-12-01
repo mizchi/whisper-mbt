@@ -1,9 +1,10 @@
 import {
-  "moonbitlang/x/encoding",
+  "moonbitlang/core/encoding/utf8",
 }
+
+supported_targets = "native"
 
 options(
   "native-stub": [ "whisper_stub.c" ],
-  "supported-targets": [ "native" ],
   targets: { "ffi.mbt": [ "native" ] },
 )
